@@ -1,5 +1,6 @@
 import "./Home.page.scss"
 import IconPlusCircle from "@fider/assets/images/heroicons-pluscircle.svg"
+import IconSlack from "@fider/assets/images/slack-mark.svg"
 import IconArrowLeft from "@fider/assets/images/heroicons-arrowleft.svg"
 
 import React, { useEffect, useState, useRef } from "react"
@@ -219,7 +220,12 @@ What can we do better? This is the place for you to vote, discuss and share idea
                   <Trans id="home.roadmaplink">See what&apos;s planned on the roadmap</Trans> →
                 </a>
                 <a href={SLACK_COMMUNITY_URL} className="p-home__community-link" target="_blank" rel="noopener noreferrer">
-                  <Trans id="home.communitylink">Chat with other leaders in our Slack community</Trans> →
+                  <span className="p-home__community-icon" aria-hidden="true">
+                    <Icon sprite={IconSlack} width="16" height="16" />
+                  </span>
+                  <span>
+                    <Trans id="home.communitylink">Chat with other leaders in our Slack community</Trans> →
+                  </span>
                 </a>
               </VStack>
             </div>

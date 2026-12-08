@@ -126,6 +126,17 @@
       }
     }
 
+    &__community-link {
+      display: inline-flex;
+      align-items: center;
+      gap: spacing(2);
+    }
+
+    &__community-icon {
+      display: inline-flex;
+      flex: none;
+    }
+
     &__add-idea-icon {
       width: 18px;
       height: 18px;
