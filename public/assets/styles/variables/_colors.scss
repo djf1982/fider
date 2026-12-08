@@ -1,28 +1,24 @@
-// ScoutWorks editorial palette.
-// Keys are preserved (gray / blue / primary / etc.) so every existing
-// utility class (`text-gray-700`, `bg-blue-500`, `border-gray-200`) and
+// Scoutworks palette: the website's tokens, which are the app's own
+// (scoutworks_website src/index.css). Keys are preserved (gray / blue /
+// primary) so every utility class (`text-gray-700`, `bg-blue-500`) and
 // every consumer of `var(--colors-gray-N)` reskins automatically.
 //
-// gray -> paper / ink ramp (cool blue-grey surfaces + cool slate text)
-// blue -> cobalt (confident editorial brand blue)
-// primary -> cobalt (used by .c-button--primary, text-link, etc.)
-//
-// See WEBSITE-STYLE-GUIDE.md in scoutworks_website for the source of truth.
+// gray -> paper / ink ramp (paper-50 page, ink-200 hairline, ink-700 text)
+// blue -> cobalt (#1C7BBB, the app's primary)
+// primary -> cobalt (filled buttons, links)
 
 $light-colors: (
   "gray": (
-    // light end -> paper
-    "50":  #F8FAFC, // paper-50 (page background)
-    "100": #F1F5F9, // paper-100 (section surface)
-    "200": #E2E8F0, // paper-200 / ink-200 hairline border
-    "300": #CBD5E1, // ink-300 hover border
-    // dark end -> ink
-    "400": #94A3B8, // ink-400 (meta / micro)
-    "500": #5B6B82, // ink-500 (muted body; darker than slate-500 so it passes WCAG AA)
-    "600": #475569, // ink-600
-    "700": #334155, // ink-700 (default body text)
-    "800": #1E293B, // ink-800
-    "900": #0F172A, // ink-900 (strongest text / dark CTA)
+    "50":  #F8F8F9, // paper-50 (page background)
+    "100": #EDEEF0, // paper-100 (section surface)
+    "200": #E3E6E8, // ink-200 hairline border
+    "300": #CDD3D8, // ink-300 hover border
+    "400": #8694A2, // ink-400 (decorative only)
+    "500": #596673, // ink-500 (muted text, >= 5:1 on every paper surface)
+    "600": #4B5763, // ink-600
+    "700": #2A3641, // ink-700 (default body text, the app's foreground)
+    "800": #2A3641, // ink-800
+    "900": #2A3641, // ink-900
   ),
   "green": (
     "900": #14532d,
@@ -50,16 +46,16 @@ $light-colors: (
   ),
   "blue": (
     // Cobalt ramp. Light → dark.
-    "50":  #EFF6FF,
-    "100": #DBEAFE,
-    "200": #BFDBFE,
-    "300": #93C5FD,
-    "400": #60A5FA,
-    "500": #2563EB, // ScoutWorks cobalt-500 (brand)
-    "600": #1D4ED8, // cobalt-600 (link / CTA text on light)
-    "700": #1E40AF, // cobalt-700 (link hover)
-    "800": #1E3A8A,
-    "900": #172554,
+    "50":  #EAF3FB,
+    "100": #D3E6F4,
+    "200": #B3D3EB,
+    "300": #7FB5DD,
+    "400": #4A97CF,
+    "500": #1C7BBB, // cobalt-500, the app's primary
+    "600": #1869A0, // cobalt-600 (links)
+    "700": #155A88, // cobalt-700 (link hover)
+    "800": #124B71,
+    "900": #0E3A57,
   ),
   "red": (
     "900": #7f1d1d,
@@ -74,10 +70,10 @@ $light-colors: (
     "50": #fef2f2,
   ),
   "primary": (
-    "light": var(--primary-color-light, #93B4FB),
-    "base":  var(--primary-color,        #2563EB),
-    "dark":  var(--primary-color-dark,   #1E40AF),
+    "light": var(--primary-color-light, #7FB5DD),
+    "base":  var(--primary-color,        #1C7BBB),
+    "dark":  var(--primary-color-dark,   #1869A0),
   ),
   "white": #fff,
-  "black": #0F172A,
+  "black": #0B1015,
 );

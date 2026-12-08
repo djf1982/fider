@@ -3,6 +3,20 @@
 #c-header {
   border-bottom: 1px solid var(--colors-gray-200);
 
+  // The website's hero band: paper-100, ending in the trail strip.
+  &.c-header--trail {
+    background-color: var(--colors-gray-100);
+    border-bottom: none;
+  }
+
+  .c-header__trail {
+    height: 96px;
+
+    @include media("md") {
+      height: 120px;
+    }
+  }
+
   .c-header__container {
     @media (min-width: 1024px) {
       position: relative;

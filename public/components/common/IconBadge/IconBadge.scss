@@ -1,17 +1,46 @@
+// The website's engraved IconBadge, at its lg size (56px plate, 30px icon).
+// --colors-blue-800 is the website's cobalt-800 in both themes.
 .c-icon-badge {
+  position: relative;
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
-  border: 1px solid var(--colors-gray-200);
+  width: 56px;
+  height: 56px;
+  border: 1px solid color-mix(in srgb, var(--colors-blue-800) 45%, transparent);
   border-radius: 9999px;
-  background-color: var(--colors-white);
-  box-shadow: 0 0 0 8px var(--colors-gray-100);
-  color: var(--colors-gray-700);
+  background-color: var(--colors-gray-50);
+  color: var(--colors-blue-800);
+
+  // The fine dashed inner ring, like the compass on the Levels diagram.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px dashed color-mix(in srgb, var(--colors-blue-800) 30%, transparent);
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+
+  &__defs {
+    position: absolute;
+    overflow: hidden;
+  }
+
+  &__hatch {
+    stroke: var(--colors-blue-800);
+    stroke-opacity: 0.8;
+  }
 
   &__icon {
-    width: 26px;
-    height: 26px;
+    width: 30px;
+    height: 30px;
+  }
+
+  // Phosphor's duotone draws its soft shape at opacity 0.2: hatch it instead.
+  path[opacity="0.2"] {
+    fill: var(--engrave-fill);
+    opacity: 1;
   }
 }

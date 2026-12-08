@@ -1,17 +1,42 @@
 @use "~@fider/assets/styles/variables.scss" as *;
 
+// The website's footer: a dark band in both themes (its `bg-inverse`),
+// opened by the ridge scene. The ridge sits above the band and is filled in
+// the band's colour, so the two meet without a seam.
 #c-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: spacing(3);
-  margin-top: spacing(6);
-  padding-top: spacing(6);
-  padding-bottom: spacing(10);
-  border-top: 1px solid var(--colors-gray-200);
-  color: var(--colors-gray-500);
+  position: relative;
+  margin-top: 130px;
+  padding: 0 spacing(4);
+  background-color: var(--scene-inverse);
+  color: var(--scene-inverse-muted);
   font-size: 14px;
+
+  @include media("md") {
+    margin-top: 190px;
+  }
+
+  .c-footer__ridge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 110px;
+    margin-bottom: -1px;
+
+    @include media("md") {
+      height: 170px;
+    }
+  }
+
+  .c-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: spacing(3);
+    padding-top: spacing(8);
+    padding-bottom: spacing(10);
+  }
 
   .c-footer__links {
     display: flex;
@@ -20,11 +45,10 @@
     gap: spacing(5);
 
     a {
-      color: var(--colors-blue-600);
+      color: var(--scene-inverse-fg);
       text-decoration: none;
 
       &:hover {
-        color: var(--colors-blue-700);
         text-decoration: underline;
       }
     }
@@ -37,18 +61,19 @@
     padding: 0;
     border: 0;
     background: none;
-    color: var(--colors-gray-500);
+    color: var(--scene-inverse-muted);
     font: inherit;
     cursor: pointer;
 
     &:hover {
-      color: var(--colors-gray-900);
+      color: var(--scene-inverse-fg);
     }
+  }
 
-    &:focus-visible {
-      outline: 2px solid var(--colors-primary-base);
-      outline-offset: 2px;
-    }
+  a:focus-visible,
+  .c-footer__sound:focus-visible {
+    outline: 2px solid #4a97cf;
+    outline-offset: 2px;
   }
 
   .c-footer__sound-icon {

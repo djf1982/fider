@@ -7,6 +7,10 @@ interface ErrorPageWrapperProps {
   id: string
   showHomeLink: boolean
   children?: React.ReactNode
+  /** Line art in place of the logo. */
+  art?: React.ReactNode
+  /** A line-art scene along the foot of the page. */
+  foot?: React.ReactNode
 }
 
 export const ErrorPageWrapper = (props: ErrorPageWrapperProps) => {
@@ -17,9 +21,11 @@ export const ErrorPageWrapper = (props: ErrorPageWrapperProps) => {
       {fider.session.tenant && <Header />}
       <div id={props.id} className="container page">
         <div className="w-max-7xl mx-auto text-center mt-8">
-          <div className="h-20 mb-4">
-            <TenantLogo size={100} useFiderIfEmpty={true} />
-          </div>
+          {props.art || (
+            <div className="h-20 mb-4">
+              <TenantLogo size={100} useFiderIfEmpty={true} />
+            </div>
+          )}
           {props.children}
           {props.showHomeLink && fider.session.tenant && (
             <p className="mt-6">
@@ -30,6 +36,7 @@ export const ErrorPageWrapper = (props: ErrorPageWrapperProps) => {
           )}
         </div>
       </div>
+      {props.foot}
     </>
   )
 }

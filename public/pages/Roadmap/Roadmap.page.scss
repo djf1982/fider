@@ -15,34 +15,18 @@
       text-decoration: none;
     }
 
-    // The page hero, as on the website: paper panel, cobalt bloom,
-    // eyebrow, Newsreader headline and a muted subline.
+    // The page intro, as on the website: eyebrow, Newsreader headline and
+    // a muted subline, straight on the page. The trail strip in the header
+    // band above carries the line art, so there is no panel or bloom.
     &__hero {
-      position: relative;
-      overflow: hidden;
       margin-bottom: spacing(10);
-      padding: spacing(12) spacing(6);
-      border-radius: 1rem;
-      background-color: var(--colors-gray-100);
+      padding: spacing(4) spacing(2) 0;
       text-align: center;
-
-      &::after {
-        content: "";
-        position: absolute;
-        inset: 0 10%;
-        background: radial-gradient(ellipse farthest-side at center, rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0.04) 55%, transparent 100%);
-        pointer-events: none;
-      }
-
-      > * {
-        position: relative;
-        z-index: 1;
-      }
     }
 
     &__eyebrow {
       margin-bottom: spacing(4);
-      font-size: 11px;
+      font-size: get("font.size.2xs");
       font-weight: get("font.weight.semibold");
       letter-spacing: 0.22em;
       line-height: 1;
@@ -54,7 +38,7 @@
       margin-bottom: spacing(4);
       font-family: $font-display;
       font-size: 32px;
-      font-weight: get("font.weight.medium");
+      font-weight: get("font.weight.normal");
       line-height: 1.1;
       letter-spacing: -0.02em;
       color: var(--colors-gray-900);

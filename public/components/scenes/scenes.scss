@@ -1,0 +1,308 @@
+@use "~@fider/assets/styles/variables.scss" as *;
+
+// Line-art scenes, ported from the Scoutworks website (src/index.css and
+// WEBSITE-STYLE-GUIDE §2.7). Every scene draws in currentColor (the
+// website's cobalt-800), so it follows the theme. The colours below are the
+// website's tokens for each theme.
+
+body[data-theme="light"] {
+  --scene-ink: #124b71; // cobalt-800
+  --scene-accent: #4a97cf; // cobalt-400
+  --scene-paper-50: #f8f8f9;
+  --scene-paper-100: #edeef0;
+  --scene-paper-200: #e4e7ea;
+  --scene-inverse: #0b1015;
+  --scene-inverse-fg: #f8f8f8;
+  --scene-inverse-muted: #a4b0b9;
+  --scene-inverse-line: #1f2326;
+}
+
+body[data-theme="dark"] {
+  --scene-ink: #a0cff0;
+  --scene-accent: #3b94d5;
+  --scene-paper-50: #070c10;
+  --scene-paper-100: #0e1419;
+  --scene-paper-200: #13191f;
+  --scene-inverse: #000306;
+  --scene-inverse-fg: #f8f8f8;
+  --scene-inverse-muted: #a4b0b9;
+  --scene-inverse-line: #1f2326;
+}
+
+.sc-ink {
+  color: var(--scene-ink);
+}
+.sc-inverse-fg {
+  color: var(--scene-inverse-fg);
+}
+.sc-deco {
+  pointer-events: none;
+  user-select: none;
+}
+.sc-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sc-block {
+  display: block;
+  width: 100%;
+}
+.sc-mono {
+  font-family: $font-code;
+}
+.sc-fill-paper-50 {
+  fill: var(--scene-paper-50);
+}
+.sc-fill-paper-100 {
+  fill: var(--scene-paper-100);
+}
+.sc-fill-paper-200 {
+  fill: var(--scene-paper-200);
+}
+.sc-stroke-paper-50 {
+  stroke: var(--scene-paper-50);
+}
+.sc-fill-accent {
+  fill: var(--scene-accent);
+}
+.sc-fill-inverse {
+  fill: var(--scene-inverse);
+}
+.sc-fill-inverse-fg {
+  fill: var(--scene-inverse-fg);
+}
+.sc-stroke-inverse-fg {
+  stroke: var(--scene-inverse-fg);
+}
+
+// The trail's small loops: the flag, the campfire smoke and two birds.
+@keyframes trail-wave {
+  0%,
+  100% {
+    transform: skewY(0) scaleX(1);
+  }
+  50% {
+    transform: skewY(4deg) scaleX(0.9);
+  }
+}
+@keyframes trail-smoke {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+}
+@keyframes trail-fly {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(480px);
+  }
+}
+
+.trail-flag {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: trail-wave 2.4s ease-in-out infinite;
+}
+.trail-smoke {
+  animation: trail-smoke 5s ease-out infinite;
+}
+.trail-birds {
+  animation: trail-fly 70s linear infinite;
+}
+
+// The scenes' loops. All of them stop under reduced motion, which leaves
+// each scene as a still engraving.
+@keyframes scene-seek {
+  0% {
+    transform: rotate(-38deg);
+  }
+  18% {
+    transform: rotate(52deg);
+  }
+  34% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(70deg);
+  }
+  66% {
+    transform: rotate(10deg);
+  }
+  82% {
+    transform: rotate(124deg);
+  }
+  100% {
+    transform: rotate(-38deg);
+  }
+}
+@keyframes scene-march {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes scene-look {
+  0%,
+  40% {
+    transform: scaleX(1);
+  }
+  50%,
+  90% {
+    transform: scaleX(-1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes scene-swing {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes scene-scan {
+  0%,
+  8% {
+    transform: translateX(0);
+  }
+  30%,
+  40% {
+    transform: translateX(var(--scan-mid, 120px));
+  }
+  62%,
+  70% {
+    transform: translateX(var(--scan-end, 200px)) translateY(-4px);
+  }
+  92%,
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes scene-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes scene-step {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+
+// The footer ridge (FooterRidge.tsx): two Scouts climb its path to the
+// summit cairn. The coordinates are the ridge's own points.
+@keyframes scene-climb {
+  0% {
+    transform: translate(560px, 108px);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  21.7% {
+    transform: translate(640px, 96px);
+    opacity: 1;
+  }
+  38.3% {
+    transform: translate(700px, 82px);
+    opacity: 1;
+  }
+  55.3% {
+    transform: translate(760px, 62px);
+    opacity: 1;
+  }
+  67.1% {
+    transform: translate(800px, 44px);
+    opacity: 1;
+  }
+  76% {
+    transform: translate(830px, 30px);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: translate(830px, 30px);
+    opacity: 0;
+  }
+}
+
+.scene-needle {
+  animation: scene-seek 9s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+}
+.scene-march {
+  animation: scene-march 2.6s linear infinite;
+}
+.scene-look {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scene-look 6s steps(1) infinite;
+}
+.scene-swing {
+  transform-box: fill-box;
+  transform-origin: 2px 2px;
+  animation: scene-swing 3.2s ease-in-out infinite;
+}
+.scene-scan {
+  animation: scene-scan 12s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+.scene-twinkle {
+  animation: scene-twinkle 3.6s ease-in-out infinite;
+}
+.scene-climb {
+  animation: scene-climb 16s linear infinite;
+}
+.scene-leg {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: scene-step 0.34s ease-in-out infinite alternate;
+}
+.scene-leg-b {
+  animation-direction: alternate-reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trail-flag,
+  .trail-smoke,
+  .trail-birds,
+  .scene-needle,
+  .scene-march,
+  .scene-look,
+  .scene-swing,
+  .scene-scan,
+  .scene-twinkle,
+  .scene-leg {
+    animation: none;
+  }
+  .scene-climb {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@media print {
+  .sc-deco {
+    display: none;
+  }
+}

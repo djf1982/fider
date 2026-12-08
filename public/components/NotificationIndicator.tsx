@@ -2,6 +2,7 @@ import "./NotificationIndicator.scss"
 
 import React, { useEffect, useState } from "react"
 import IconBell from "@fider/assets/images/heroicons-bell.svg"
+import { Bell } from "@phosphor-icons/react/dist/ssr/Bell"
 import { useFider } from "@fider/hooks"
 import { actions, Fider } from "@fider/services"
 import { Avatar, Icon, IconBadge, Markdown, Moment } from "./common"
@@ -112,7 +113,7 @@ export const NotificationIndicator = () => {
                 <p className="text-display2 text-center mt-6 px-4">
                   <Trans id="modal.notifications.nonew">No new notifications</Trans>
                 </p>
-                {recent?.length === 0 && <IconBadge sprite={IconBell} className="mt-6 mb-4" />}
+                {recent?.length === 0 && <IconBadge icon={Bell} className="mt-6 mb-4" />}
               </div>
             )}
             {recent !== undefined && recent?.length > 0 && (

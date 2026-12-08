@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8F8F9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070C10">
   <link rel="icon" href="{{ .private.favicon }}?size=64" sizes="64x64" type="image/png">
   <link rel="icon" href="{{ .private.favicon }}?size=192" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="{{ .private.favicon }}?size=180&bg=white" sizes="180x180" type="image/png">
@@ -23,7 +25,20 @@
   <meta property="og:url" content="{{ .private.currentURL }}" />
   <meta property="og:image" content="{{ .private.logo }}">
 </head>
-<body>
+<body data-theme="light">
+  <script type="text/javascript" nonce="{{ .public.contextID }}">
+    // Theme: the saved choice (the header switch), else the system setting,
+    // set before first paint so the page never flashes the wrong theme.
+    (function () {
+      var t;
+      try { t = localStorage.getItem("sw-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.body.setAttribute("data-theme", t);
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   {{block "noscript" .}}{{end}}
 
   {{template "content" .}}
@@ -48,11 +63,6 @@
     ga('send', 'pageview');
   </script>
   {{ end }}
-
-    <script type="text/javascript" nonce="{{ .public.contextID }}">
-      // ScoutWorks: marketing site is light-only, so dark mode is force-disabled.
-      document.body.setAttribute("data-theme", "light")
-    </script>
 
   {{template "end-of-body" .}}
   {{ if .public.tenant }} 
