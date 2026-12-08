@@ -44,19 +44,18 @@
     }
   }
 
-  // ScoutWorks dark CTA: ink-900 surface (matches the marketing site's
-  // default <Button> variant). Note: --colors-gray-900 is ink-900 after
-  // the palette remap; --colors-primary-base is reserved for links and
-  // smaller cobalt accents.
+  // Filled button: the app's primary blue with white text, in both
+  // themes (the website's `bg-brand hover:bg-brand-hover`). The text is a
+  // literal white because --colors-white is the dark surface in dark mode.
   &--primary {
-    color: var(--colors-white);
-    background-color: var(--colors-gray-900);
-    border: 1px solid var(--colors-gray-900);
+    color: #fff;
+    background-color: var(--colors-primary-base);
+    border: 1px solid var(--colors-primary-base);
     box-shadow: none;
 
     &:hover {
-      background-color: var(--colors-gray-800);
-      border-color: var(--colors-gray-800);
+      background-color: var(--colors-primary-dark);
+      border-color: var(--colors-primary-dark);
       box-shadow: 0 2px 6px -2px rgba(15, 23, 42, 0.15);
     }
   }

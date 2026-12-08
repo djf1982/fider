@@ -8,12 +8,19 @@
   text-align: center;
 
   &__content {
+    width: 100%;
     max-width: 320px;
     align-items: center;
   }
 
   &__badge {
     margin-bottom: spacing(3);
+  }
+
+  &__scene {
+    width: 100%;
+    max-width: 320px;
+    margin-bottom: spacing(2);
   }
 
   &__title {
@@ -23,7 +30,6 @@
     letter-spacing: -0.012em;
     color: var(--colors-gray-900);
     margin: 0;
-
   }
 
   &__description {

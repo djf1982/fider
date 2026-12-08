@@ -105,10 +105,6 @@
     font-weight: get("font.weight.semibold");
     line-height: 1;
     color: var(--colors-gray-700);
-
-    @include dark-mode {
-      color: var(--colors-gray-300);
-    }
   }
 
   &--large {

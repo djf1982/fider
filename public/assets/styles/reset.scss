@@ -71,7 +71,15 @@ h6 {
   font-family: $font-display;
   font-weight: get("font.weight.medium");
   font-size: get("font.size.base");
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
+  font-feature-settings: "kern" on;
+}
+
+// As on the website: h1/h2 at the default weight, h3/h4 at 500.
+h1,
+h2 {
+  font-weight: get("font.weight.normal");
+  letter-spacing: -0.018em;
 }
 
 img {

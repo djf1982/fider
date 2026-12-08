@@ -3,6 +3,8 @@ import { SignInModal, RSSModal, NotificationIndicator, UserMenu, Icon, Button, M
 import { useFider } from "@fider/hooks"
 import { HStack } from "./layout"
 import { CommandPalette } from "./CommandPalette"
+import { ThemeSwitcher } from "./ThemeSwitcher"
+import { TrailStrip, TrailPlace } from "./scenes"
 import IconSearch from "@fider/assets/images/heroicons-search.svg"
 import { Trans } from "@lingui/react/macro"
 import { i18n } from "@lingui/core"
@@ -11,6 +13,15 @@ import "./Header.scss"
 
 interface HeaderProps {
   hasInert?: boolean
+}
+
+// As on the website, the header band of each main page ends in its own
+// stretch of the trail, with a signpost naming the page. Other pages
+// (settings, administration, sign-in) keep a plain header.
+const TRAIL_PLACES: Record<string, () => TrailPlace> = {
+  "Home/Home.page": () => ({ spot: "campsite", label: i18n._({ id: "header.trail.suggestions", message: "Suggestions" }) }),
+  "ShowPost/ShowPost.page": () => ({ spot: "forest", label: i18n._({ id: "header.trail.suggestion", message: "Suggestion" }) }),
+  "Roadmap/Roadmap.page": () => ({ spot: "summit", label: i18n._({ id: "header.trail.roadmap", message: "Roadmap" }) }),
 }
 
 // SCOUTWORKS wordmark — must stay identical to the marketing site's
@@ -43,9 +54,10 @@ export const Header = (props: HeaderProps) => {
   const atomFeedTitle = i18n._({ id: "action.postsfeed", message: "Posts Feed" })
   const hideSignInModal = () => setIsSignInModalOpen(false)
   const hideRSSModal = () => setIsRSSModalOpen(false)
+  const trail = TRAIL_PLACES[fider.session.page]?.()
 
   return (
-    <div id="c-header" className="bg-white" {...(props.hasInert && { inert: "true" })}>
+    <div id="c-header" className={trail ? "c-header--trail" : "bg-white"} {...(props.hasInert && { inert: "true" })}>
       <SignInModal isOpen={isSignInModalOpen} onClose={hideSignInModal} />
       <CommandPalette />
       <RSSModal isOpen={isRSSModalOpen} onClose={hideRSSModal} url={`${fider.settings.baseURL}/feed/global.atom`} />
@@ -78,9 +90,10 @@ export const Header = (props: HeaderProps) => {
                 <HStack spacing={2}>
                   {fider.session.tenant.isFeedEnabled && (
                     <button title={atomFeedTitle} className="c-themeswitcher" onClick={showRSSModal}>
-                      <Icon sprite={IconRss} className="h-6 text-gray-500" />
+                      <Icon sprite={IconRss} className="c-themeswitcher__icon" />
                     </button>
                   )}
+                  <ThemeSwitcher />
                   <NotificationIndicator />
                   <UserMenu />
                 </HStack>
@@ -89,9 +102,10 @@ export const Header = (props: HeaderProps) => {
                 <HStack spacing={2}>
                   {fider.session.tenant.isFeedEnabled && (
                     <button title={atomFeedTitle} className="c-themeswitcher" onClick={showRSSModal}>
-                      <Icon sprite={IconRss} className="h-6 text-gray-500" />
+                      <Icon sprite={IconRss} className="c-themeswitcher__icon" />
                     </button>
                   )}
+                  <ThemeSwitcher />
                   <Button variant="primary" size="default" onClick={handleSignInClick}>
                     <HStack spacing={1} className="flex-items-center">
                       <span>
@@ -110,6 +124,7 @@ export const Header = (props: HeaderProps) => {
           </div>
         </div>
       </HStack>
+      {trail && <TrailStrip {...trail} className="c-header__trail" />}
     </div>
   )
 }

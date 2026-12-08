@@ -5,3 +5,11 @@
 @import "tooltip.scss";
 @include theme($light-colors, '[data-theme="light"]');
 @include theme($dark-colors, '[data-theme="dark"]');
+
+// Native controls (scrollbars, date pickers) follow the theme.
+body[data-theme="light"] {
+  color-scheme: light;
+}
+body[data-theme="dark"] {
+  color-scheme: dark;
+}

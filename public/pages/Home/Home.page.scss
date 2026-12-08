@@ -41,7 +41,7 @@
 
     // Cobalt small-caps eyebrow, as above every marketing-site hero.
     &__eyebrow {
-      font-size: 11px;
+      font-size: get("font.size.2xs");
       font-weight: get("font.weight.semibold");
       letter-spacing: 0.22em;
       line-height: 1;
@@ -52,7 +52,7 @@
     &__welcome-title {
       font-family: $font-display;
       font-size: 22px;
-      font-weight: get("font.weight.medium");
+      font-weight: get("font.weight.normal");
       line-height: 1.15;
       color: var(--colors-gray-900);
       letter-spacing: -0.015em;
@@ -81,16 +81,15 @@
       grid-column: span 2 / span 2;
     }
 
-    // Dark CTA living inside the welcome card. Centered label + plus icon,
-    // pill-rounded corners, and a soft shadow so it reads as the obvious
-    // primary action — not as a search box or wide banner.
+    // The primary action inside the welcome card: the website's filled
+    // button (the app's primary blue, white text) with pill corners.
     // Hover only changes colour. A transform makes the label blur while it moves.
     &__add-idea-btn {
       width: 100%;
       padding: spacing(2) spacing(5);
       min-height: 44px;
-      background-color: var(--colors-gray-900);
-      border: 1px solid var(--colors-gray-900);
+      background-color: var(--colors-primary-base);
+      border: 1px solid var(--colors-primary-base);
       border-radius: 999px;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
       cursor: pointer;
@@ -98,18 +97,13 @@
       font-family: $font-base;
       font-size: get("font.size.base");
       font-weight: get("font.weight.semibold");
-      color: var(--colors-white);
+      color: #fff;
       text-align: center;
       letter-spacing: -0.005em;
 
-      @include dark-mode {
-        background-color: var(--colors-gray-900);
-        border-color: var(--colors-gray-900);
-      }
-
       &:hover {
-        background-color: var(--colors-gray-800);
-        border-color: var(--colors-gray-800);
+        background-color: var(--colors-primary-dark);
+        border-color: var(--colors-primary-dark);
       }
 
       &:focus-visible {

@@ -40,9 +40,6 @@
 
     &__post-card {
       background-color: var(--colors-white);
-      @include dark-mode {
-        background-color: var(--colors-gray-200);
-      }
       border: 1px solid var(--colors-gray-200);
       border-radius: get("border.radius.large");
       padding: spacing(7);
@@ -152,9 +149,6 @@
 
       > .card {
         background-color: var(--colors-white);
-        @include dark-mode {
-          background-color: var(--colors-gray-200);
-        }
         border: 1px solid var(--colors-gray-200);
         border-radius: get("border.radius.large");
         padding: spacing(6);
@@ -188,9 +182,6 @@
   .c-comment-input-card {
     flex-grow: 1;
     background-color: var(--colors-white);
-    @include dark-mode {
-      background-color: var(--colors-gray-200);
-    }
     border: 1px solid var(--colors-gray-200);
     border-radius: get("border.radius.large");
     padding: spacing(6);
@@ -201,9 +192,6 @@
     &__card {
       flex-grow: 1;
       background-color: var(--colors-gray-100);
-      @include dark-mode {
-        background-color: var(--colors-gray-200);
-      }
       border: 1px solid var(--colors-gray-200);
       border-radius: get("border.radius.large");
       padding: spacing(6);

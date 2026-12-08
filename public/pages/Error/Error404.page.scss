@@ -1,0 +1,19 @@
+@use "~@fider/assets/styles/variables.scss" as *;
+
+#p-error404 {
+  .p-error404__compass {
+    display: block;
+    width: 112px;
+    height: 112px;
+    margin: 0 auto spacing(6);
+  }
+}
+
+.p-error404__trail {
+  height: 140px;
+  margin-top: spacing(12);
+
+  @include media("md") {
+    height: 200px;
+  }
+}
