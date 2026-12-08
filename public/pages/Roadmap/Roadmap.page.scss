@@ -73,24 +73,12 @@
       border-bottom: 1px solid var(--colors-gray-200);
     }
 
-    &__dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 9999px;
-      background-color: var(--colors-gray-400);
+    // A small drawing for each column: tent, campfire, summit.
+    &__mark {
+      display: block;
+      width: 36px;
+      height: 32px;
       flex-shrink: 0;
-    }
-
-    &__column--planned .p-roadmap__dot {
-      background-color: var(--colors-blue-300);
-    }
-
-    &__column--started .p-roadmap__dot {
-      background-color: var(--colors-blue-600);
-    }
-
-    &__column--completed .p-roadmap__dot {
-      background-color: var(--colors-green-600);
     }
 
     &__column-title {
@@ -165,6 +153,16 @@
       color: var(--colors-gray-600);
       font-size: 14px;
       text-align: center;
+    }
+
+    // The empty campsite is faint: nobody is here yet.
+    &__empty-scene {
+      display: block;
+      width: 100%;
+      max-width: 200px;
+      height: auto;
+      margin: 0 auto spacing(3);
+      opacity: 0.6;
     }
   }
 }

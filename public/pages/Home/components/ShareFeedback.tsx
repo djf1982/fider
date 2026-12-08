@@ -27,6 +27,7 @@ import {
 import { useAttachments } from "@fider/hooks/useAttachments"
 import { useConfetti } from "@fider/components/Confetti"
 import { VStack, HStack } from "@fider/components/layout"
+import { PitchedTent } from "@fider/components/scenes"
 import IconShare from "@fider/assets/images/heroicons-share.svg"
 
 type SubmissionState = "editing" | "submitting" | "success" | "moderation"
@@ -363,9 +364,14 @@ export const ShareFeedback: React.FC<ShareFeedbackProps> = (props) => {
         <Modal.Content>
           <div className="c-share-feedback__content c-share-feedback__success">
             <VStack spacing={6} className="text-center">
-              <div className="c-share-feedback__success-icon">
-                {isSuccess ? <span className="c-share-feedback__celebration-emoji">🎉</span> : <span className="c-share-feedback__moderation-emoji">📝</span>}
-              </div>
+              {/* The tent is pitched; the flag goes up only when the idea is live. */}
+              <PitchedTent raised={isSuccess} className="c-share-feedback__pitched" />
+
+              {isSuccess && (
+                <p className="c-share-feedback__eyebrow">
+                  <Trans id="newpost.success.eyebrow">Your idea is up</Trans>
+                </p>
+              )}
 
               <h1 className="text-large">
                 {isSuccess ? (

@@ -3,6 +3,7 @@ import { Modal, SignInControl, LegalFooter, TenantLogo } from "@fider/components
 import { CloseIcon } from "./common"
 import { Trans } from "@lingui/react/macro"
 import { HStack, VStack } from "./layout"
+import { HutArrival } from "./scenes"
 
 interface SignInModalProps {
   isOpen: boolean
@@ -24,6 +25,7 @@ export const SignInModal: React.FC<SignInModalProps> = (props) => {
             <TenantLogo size={24} useFiderIfEmpty={true} />
             <CloseIcon closeModal={props.onClose} />
           </HStack>
+          <HutArrival className="c-signin-scene" />
           <p className="text-display2">
             <Trans id="modal.signin.header">Join the conversation</Trans>
           </p>

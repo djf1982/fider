@@ -8,6 +8,7 @@ import { useFider } from "@fider/hooks"
 import { VotesModal } from "./VotesModal"
 import { VStack } from "@fider/components/layout"
 import { Trans } from "@lingui/react/macro"
+import { EmptySeat } from "@fider/components/scenes"
 import IconPerson from "@fider/assets/images/heroicons-person.svg"
 
 interface VotesPanelProps {
@@ -66,9 +67,12 @@ export const VotesPanel = (props: VotesPanelProps) => {
       )}
 
       {props.votes.length === 0 && (
-        <span className="text-muted">
-          <Trans id="label.none">None</Trans>
-        </span>
+        <div className="c-votes-panel__empty">
+          <EmptySeat className="c-votes-panel__empty-scene" />
+          <span className="text-muted text-sm">
+            <Trans id="showpost.votespanel.empty">No votes yet. Be the first to vote.</Trans>
+          </span>
+        </div>
       )}
     </VStack>
   )

@@ -5,6 +5,7 @@ import { Post, Tag } from "@fider/models"
 import { Header, Footer, ShowTag, Icon } from "@fider/components"
 import { HStack } from "@fider/components/layout"
 import { Trans, Plural } from "@lingui/react/macro"
+import { RoadmapMark, EmptyCamp } from "@fider/components/scenes"
 import IconArrowLeft from "@fider/assets/images/heroicons-arrowleft.svg"
 
 interface RoadmapPageProps {
@@ -42,15 +43,18 @@ const RoadmapColumn = (props: RoadmapColumnProps) => {
   return (
     <section className={`p-roadmap__column p-roadmap__column--${props.status}`}>
       <HStack spacing={2} align="center" className="p-roadmap__column-header">
-        <span className="p-roadmap__dot" aria-hidden="true" />
+        <RoadmapMark stage={props.status} className="p-roadmap__mark" />
         <h2 className="p-roadmap__column-title">{props.title}</h2>
         <span className="p-roadmap__count">{props.posts.length}</span>
       </HStack>
       <div className="p-roadmap__cards">
         {props.posts.length === 0 ? (
-          <p className="p-roadmap__empty">
-            <Trans id="roadmap.empty">Nothing here yet.</Trans>
-          </p>
+          <div className="p-roadmap__empty">
+            <EmptyCamp className="p-roadmap__empty-scene" />
+            <p>
+              <Trans id="roadmap.empty">Nothing here yet.</Trans>
+            </p>
+          </div>
         ) : (
           props.posts.map((post) => <RoadmapCard key={post.id} post={post} tags={props.tags} />)
         )}

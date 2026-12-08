@@ -28,6 +28,7 @@ import { ActionButton } from "@fider/pages/ShowPost/components/ActionButton"
 import { CopyLinkButton } from "@fider/pages/ShowPost/components/CopyLinkButton"
 import { t } from "@lingui/macro"
 import { useFider } from "@fider/hooks"
+import { EmptySeat } from "@fider/components/scenes"
 import { useAttachments } from "@fider/hooks/useAttachments"
 import { FollowButton } from "@fider/pages/ShowPost/components/FollowButton"
 
@@ -462,6 +463,16 @@ export const PostDetails: React.FC<PostDetailsProps> = (props) => {
 
           {/* Response Details - First discussion item */}
           {post.response && <ResponseDetails status={post.status} response={post.response} />}
+
+          {/* No comments yet: an empty seat by the fire. */}
+          {comments.length === 0 && (
+            <div className="p-show-post__no-comments">
+              <EmptySeat className="p-show-post__no-comments-scene" />
+              <p className="text-muted text-sm">
+                <Trans id="showpost.discussion.empty">No comments yet. Be the first to comment.</Trans>
+              </p>
+            </div>
+          )}
 
           {/* Comments List */}
           {comments.length > 0 && (

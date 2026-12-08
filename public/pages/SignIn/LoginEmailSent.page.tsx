@@ -1,7 +1,7 @@
 import React from "react"
-import { EnvelopeSimple } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple"
 
-import { LegalFooter, TenantLogo, IconBadge } from "@fider/components"
+import { LegalFooter, TenantLogo } from "@fider/components"
+import { HutArrival } from "@fider/components/scenes"
 import { Trans } from "@lingui/react/macro"
 
 import "./LoginEmailSent.page.scss"
@@ -18,7 +18,8 @@ const LoginEmailSentPage = ({ email }: { email: string }) => {
           </div>
 
           <div className="box shadow-sm text-center w-full">
-            <IconBadge icon={EnvelopeSimple} className="mt-4 mb-8" />
+            {/* A Scout at the hut door: you are nearly in. */}
+            <HutArrival className="c-signin-scene mt-2 mb-6" />
 
             <p className="text-xl text-center mb-4 text-gray-800">
               <Trans id="signin.message.emailsent">
