@@ -60,6 +60,13 @@ body[data-theme="dark"] {
 .sc-fill-paper-200 {
   fill: var(--scene-paper-200);
 }
+// The card surface the scene sits on (white, or the dark card).
+.sc-fill-surface {
+  fill: var(--colors-white);
+}
+.sc-stroke-surface {
+  stroke: var(--colors-white);
+}
 .sc-stroke-paper-50 {
   stroke: var(--scene-paper-50);
 }
