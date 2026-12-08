@@ -13,6 +13,7 @@ import { i18n } from "@lingui/core"
 import { Trans } from "@lingui/react/macro"
 import { isPostPending, setPostPending } from "./components/PostCache"
 import { PostDetails } from "@fider/components/PostDetails"
+import { SLACK_COMMUNITY_URL } from "@fider/services/scoutworksLinks"
 
 export interface HomePageProps {
   posts: Post[]
@@ -216,6 +217,9 @@ What can we do better? This is the place for you to vote, discuss and share idea
                 </button>
                 <a href="/roadmap" className="p-home__roadmap-link">
                   <Trans id="home.roadmaplink">See what&apos;s planned on the roadmap</Trans> →
+                </a>
+                <a href={SLACK_COMMUNITY_URL} className="p-home__community-link" target="_blank" rel="noopener noreferrer">
+                  <Trans id="home.communitylink">Chat with other leaders in our Slack community</Trans> →
                 </a>
               </VStack>
             </div>

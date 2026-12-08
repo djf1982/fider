@@ -4,6 +4,7 @@ import { useSoundEnabled } from "@fider/hooks"
 import { Icon } from "./common"
 import IconVolumeOn from "@fider/assets/images/heroicons-volume-on.svg"
 import IconVolumeOff from "@fider/assets/images/heroicons-volume-off.svg"
+import { SLACK_COMMUNITY_URL } from "@fider/services/scoutworksLinks"
 import { FooterRidge } from "./scenes"
 import "./Footer.scss"
 
@@ -20,6 +21,9 @@ export const Footer = () => {
         <nav className="c-footer__links">
           <a href="https://scoutworks.app">
             <Trans id="footer.website">Website</Trans>
+          </a>
+          <a href={SLACK_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">
+            <Trans id="footer.community">Slack community</Trans>
           </a>
           <a href="https://uptime.scoutworks.app/status/scoutworks">
             <Trans id="footer.status">System status</Trans>
