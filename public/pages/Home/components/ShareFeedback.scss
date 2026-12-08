@@ -78,19 +78,26 @@
     }
   }
 
-  &__success-icon {
-    animation: bounceIn 0.6s ease-out;
-  }
-
-  &__celebration-emoji,
-  &__moderation-emoji {
-    font-size: 64px;
+  // The tent pitched for the new idea (PitchedTent). It runs once.
+  &__pitched {
     display: block;
-    line-height: 1;
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
 
     @include media("md") {
-      font-size: 80px;
+      width: 240px;
     }
+  }
+
+  &__eyebrow {
+    font-size: get("font.size.2xs");
+    font-weight: get("font.weight.semibold");
+    letter-spacing: 0.22em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--colors-blue-600);
   }
 
   &__success-post-title {
@@ -199,27 +206,9 @@
   }
 }
 
-@keyframes bounceIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-  70% {
-    transform: scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 // Respect reduced motion preference
 @media (prefers-reduced-motion: reduce) {
   .c-share-feedback__success,
-  .c-share-feedback__success-icon,
   .animate-fade-in {
     animation: none;
   }

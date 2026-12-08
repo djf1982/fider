@@ -17,6 +17,20 @@
     line-height: 1;
   }
 
+  // No voters yet: a smaller campfire with an empty seat.
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: spacing(2);
+  }
+
+  &__empty-scene {
+    display: block;
+    width: 84px;
+    height: 36px;
+  }
+
   &__avatars {
     display: flex;
     flex-wrap: wrap;

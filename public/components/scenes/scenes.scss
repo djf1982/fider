@@ -67,6 +67,10 @@ body[data-theme="dark"] {
 .sc-stroke-surface {
   stroke: var(--colors-white);
 }
+// The grey page behind the cards.
+.sc-fill-page {
+  fill: var(--colors-gray-50);
+}
 .sc-stroke-paper-50 {
   stroke: var(--scene-paper-50);
 }
@@ -103,7 +107,7 @@ body[data-theme="dark"] {
   }
   100% {
     opacity: 0;
-    transform: translateY(-46px);
+    transform: translateY(var(--smoke-rise, -46px));
   }
 }
 @keyframes trail-fly {
@@ -122,6 +126,66 @@ body[data-theme="dark"] {
 }
 .trail-smoke {
   animation: trail-smoke 5s ease-out infinite;
+}
+
+// The camp's fire flickers. A tent is pitched once, then a flag runs up its
+// pole (CampScenes.tsx). Both run once and end on the still scene.
+@keyframes scene-flame {
+  0%,
+  100% {
+    transform: scaleY(1) skewX(0);
+  }
+  35% {
+    transform: scaleY(0.86) skewX(3deg);
+  }
+  70% {
+    transform: scaleY(1.06) skewX(-2deg);
+  }
+}
+@keyframes scene-pitch {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  65% {
+    transform: scaleY(1.07);
+  }
+  85% {
+    transform: scaleY(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+@keyframes scene-hoist {
+  0% {
+    opacity: 0;
+    transform: translateY(58px);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.scene-flame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: scene-flame 1.4s ease-in-out infinite;
+}
+.scene-pitch {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: scene-pitch 0.75s cubic-bezier(0.3, 0.7, 0.4, 1) 0.15s both;
+}
+.scene-hoist {
+  animation: scene-hoist 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.9s both;
 }
 .trail-birds {
   animation: trail-fly 70s linear infinite;
@@ -293,6 +357,9 @@ body[data-theme="dark"] {
   .trail-flag,
   .trail-smoke,
   .trail-birds,
+  .scene-flame,
+  .scene-pitch,
+  .scene-hoist,
   .scene-needle,
   .scene-march,
   .scene-look,
@@ -306,6 +373,17 @@ body[data-theme="dark"] {
     animation: none;
     opacity: 0;
   }
+}
+
+// The hut scene at the top of the sign-in modal and the "check your email"
+// page (HutArrival.tsx).
+.c-signin-scene {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: 90px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 @media print {
