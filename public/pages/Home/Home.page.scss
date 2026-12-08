@@ -112,7 +112,8 @@
       }
     }
 
-    &__roadmap-link {
+    &__roadmap-link,
+    &__community-link {
       align-self: center;
       color: var(--colors-blue-600);
       font-size: get("font.size.sm");
