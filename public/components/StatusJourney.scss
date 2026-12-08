@@ -1,43 +1,32 @@
 @use "~@fider/assets/styles/variables.scss" as *;
 
-// A quiet four-part progress bar, in the same style as the wizard markers.
+// The journey as a footpath past four waymarkers (scenes/JourneyTrail),
+// with the step names in a grid below. The grid's columns and gaps match the
+// marker positions in the scene.
 .c-status-journey {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
   max-width: 520px;
-  margin: 0;
   // Padding, not margin: the parent stack removes the margins of its children.
-  padding: spacing(3) 0 spacing(2);
-  list-style: none;
+  padding: spacing(2) 0 spacing(2);
+
+  &__trail {
+    margin-bottom: spacing(1);
+  }
+
+  &__steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
   &__step {
-    display: flex;
-    flex-direction: column;
-    gap: spacing(2);
     min-width: 0;
   }
 
-  &__bar {
-    display: block;
-    height: 3px;
-    border-radius: 9999px;
-    background-color: var(--colors-gray-200);
-  }
-
-  &__step--done &__bar {
-    background-color: var(--colors-blue-300);
-  }
-
-  &__step--current &__bar {
-    background-color: var(--colors-blue-600);
-  }
-
-  &__step--shipped &__bar {
-    background-color: var(--colors-green-600);
-  }
-
   &__label {
+    display: block;
     overflow: hidden;
     font-size: 12px;
     font-weight: get("font.weight.medium");
