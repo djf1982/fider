@@ -126,15 +126,20 @@
       }
     }
 
+    // Keep the Slack mark in the text flow, so it sits on the first line
+    // beside "Chat" when the label wraps, and the lines stay centred.
     &__community-link {
-      display: inline-flex;
-      align-items: center;
-      gap: spacing(2);
+      text-align: center;
     }
 
     &__community-icon {
-      display: inline-flex;
-      flex: none;
+      display: inline-block;
+      margin-right: spacing(2);
+      vertical-align: -3px;
+
+      svg {
+        display: block;
+      }
     }
 
     &__add-idea-icon {
