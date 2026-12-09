@@ -223,9 +223,8 @@ What can we do better? This is the place for you to vote, discuss and share idea
                   <span className="p-home__community-icon" aria-hidden="true">
                     <Icon sprite={IconSlack} width="16" height="16" />
                   </span>
-                  <span>
-                    <Trans id="home.communitylink">Chat with other leaders in our Slack community</Trans> →
-                  </span>
+                  <Trans id="home.communitylink">Chat with other leaders in our Slack community</Trans>
+                  &nbsp;→
                 </a>
               </VStack>
             </div>
