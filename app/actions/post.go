@@ -74,7 +74,9 @@ func (action *CreateNewPost) Validate(ctx context.Context, user *entity.User) *v
 	re := regexp.MustCompile(`\s+`)
 	normalizedTitle := strings.TrimSpace(re.ReplaceAllString(action.Title, " "))
 
-	if strings.TrimSpace(action.Problem) == "" {
+	// The web form sends the structured fields; API clients (such as the
+	// Scoutworks Slack bot) send a plain description. Either is enough.
+	if strings.TrimSpace(action.Problem) == "" && strings.TrimSpace(action.Description) == "" {
 		result.AddFieldFailure("problem", propertyIsRequired(ctx, "problem"))
 	}
 
