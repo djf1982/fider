@@ -54,6 +54,39 @@ func TestCreatePostHandler(t *testing.T) {
 	Expect(newPost.Problem).Equals("I cannot find my past orders quickly.")
 }
 
+// The Scoutworks API and Slack bot post a title and a description only.
+func TestCreatePostHandler_DescriptionWithoutProblem(t *testing.T) {
+	RegisterT(t)
+
+	var newPost *cmd.AddNewPost
+	bus.AddHandler(func(ctx context.Context, c *cmd.AddNewPost) error {
+		newPost = c
+		c.Result = &entity.Post{
+			ID:          1,
+			Title:       c.Title,
+			Description: c.Description,
+		}
+		return nil
+	})
+
+	bus.AddHandler(func(ctx context.Context, q *query.GetPostBySlug) error {
+		return app.ErrNotFound
+	})
+
+	bus.AddHandler(func(ctx context.Context, c *cmd.SetAttachments) error { return nil })
+	bus.AddHandler(func(ctx context.Context, c *cmd.AddVote) error { return nil })
+	bus.AddHandler(func(ctx context.Context, c *cmd.UploadImages) error { return nil })
+
+	code, _ := mock.NewServer().
+		OnTenant(mock.DemoTenant).
+		AsUser(mock.JonSnow).
+		ExecutePost(apiv1.CreatePost(), `{ "title": "Idea from the community: dark mode", "description": "Please add dark mode." }`)
+
+	Expect(code).Equals(http.StatusOK)
+	Expect(newPost.Description).Equals("Please add dark mode.")
+	Expect(newPost.Problem).Equals("")
+}
+
 func TestCreatePostHandler_WithoutTitle(t *testing.T) {
 	RegisterT(t)
 

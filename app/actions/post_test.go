@@ -56,16 +56,29 @@ func TestCreateNewPost_ValidPostTitles(t *testing.T) {
 	}
 }
 
-func TestCreateNewPost_RequiresProblem(t *testing.T) {
+func TestCreateNewPost_RequiresProblemOrDescription(t *testing.T) {
 	RegisterT(t)
 
 	bus.AddHandler(func(ctx context.Context, q *query.GetPostBySlug) error {
 		return app.ErrNotFound
 	})
 
-	action := &actions.CreateNewPost{Title: "this is my new post", Problem: ""}
+	action := &actions.CreateNewPost{Title: "this is my new post", Problem: "", Description: "  "}
 	result := action.Validate(context.Background(), nil)
 	ExpectFailed(result, "problem")
+}
+
+// API clients post a plain description, without the structured fields.
+func TestCreateNewPost_AcceptsDescriptionWithoutProblem(t *testing.T) {
+	RegisterT(t)
+
+	bus.AddHandler(func(ctx context.Context, q *query.GetPostBySlug) error {
+		return app.ErrNotFound
+	})
+
+	action := &actions.CreateNewPost{Title: "this is my new post", Description: "Please add dark mode."}
+	result := action.Validate(context.Background(), nil)
+	ExpectSuccess(result)
 }
 
 func TestCreateNewPost_RejectsInvalidImportance(t *testing.T) {
